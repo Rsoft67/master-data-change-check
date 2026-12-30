@@ -1,0 +1,11 @@
+account,name,status,city,postcode,invoicing,uid
+10021,Bergmann Klinik,active,Basel,4051,email,CHE-103.172.394
+10034,Praxis Leman,active,Lausanne,1003,paper,CHE-106.344.786
+10047,Alpina Ortho,inactive,Chur,7000,email,CHE-109.517.178
+10052,Rhone Dental,active,Sion,1950,email,CHE-112.689.561
+10058,Rhone Dental Service,active,Martigny,1920,email,CHE-115.861.951
+10063,Zentrum Sonnenhof,active,Bern,3006,edi,CHE-119.034.349
+10079,Medico Ticino,inactive,Lugano,6900,paper,CHE-122.206.734
+10085,Jura Vision,active,Delemont,2800,email,CHE-125.379.124
+10090,Seeland Radiologie,active,Biel,2502,edi,CHE-128.551.514
+10096,Clinique du Lac,active,Geneva,1201,email,CHE-131.723.916

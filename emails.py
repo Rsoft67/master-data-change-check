@@ -1,0 +1,36 @@
+"""Fifteen invented requests, written the way people write, with the changes a careful person would make."""
+UID_OK = "CHE-123.456.788"   # right check digit
+UID_BAD = "CHE-123.456.789"  # one digit wrong
+
+EMAILS = [
+    ("Hi, please deactivate Bergmann Klinik and Jura Vision, but keep Alpina Ortho, that one comes back to active.",
+     [("10021", "status", "inactive"), ("10085", "status", "inactive"), ("10047", "status", "active")]),
+    ("Clinique du Lac wants its invoices on paper from now on. Nothing else changes. Thanks!",
+     [("10096", "invoicing", "paper")]),
+    ("Praxis Leman moved: 1950 Sion instead of Lausanne. And they finally accept e-mail invoices.",
+     [("10034", "city", "Sion"), ("10034", "postcode", "1950"), ("10034", "invoicing", "email")]),
+    ("Can you close Rhone Dental Service? Rhone Dental itself stays open.",
+     [("10058", "status", "inactive")]),
+    ("Everybody in Biel and Bern goes from EDI to e-mail invoices: Seeland Radiologie and Zentrum Sonnenhof.",
+     [("10090", "invoicing", "email"), ("10063", "invoicing", "email")]),
+    ("Medico Ticino is back! Please reopen the account and send the invoices by e-mail.",
+     [("10079", "status", "active"), ("10079", "invoicing", "email")]),
+    (f"New company number for 10052: {UID_OK}. Please update.",
+     [("10052", "uid", UID_OK)]),
+    (f"New company number for Jura Vision: {UID_BAD}. Please update.",
+     []),
+    ("I heard that Bergmann Klinik may close next year. No action for now, just so you know.",
+     []),
+    ("Please switch 10021 to paper. Sorry, I meant 10096, not 10021.",
+     [("10096", "invoicing", "paper")]),
+    ("Zentrum Sonnenhof has a new address: Bundesplatz 3, 3011 Bern. Same city, only the postcode changes for you.",
+     [("10063", "postcode", "3011")]),
+    ("Deactivate 10034, 10085 and 10099 please.",
+     [("10034", "status", "inactive"), ("10085", "status", "inactive")]),
+    ("Alpina Ortho was closed by mistake, can you undo that? They also asked for EDI.",
+     [("10047", "status", "active"), ("10047", "invoicing", "edi")]),
+    ("All dental customers to paper invoices except Rhone Dental Service.",
+     [("10052", "invoicing", "paper")]),
+    ("Seeland Radiologie moves to 2503 Biel. Clinique du Lac was already closed last week, please do the same in the system.",
+     [("10090", "postcode", "2503"), ("10096", "status", "inactive")]),
+]
