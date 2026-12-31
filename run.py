@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import time
 
 import requests
 
@@ -22,12 +23,18 @@ Customer file:
 
 
 def ask(mail, table):
-    body = {"model": MODEL, "temperature": 0, "messages": [
+    body = {"model": MODEL, "temperature": 0, "max_tokens": 900, "messages": [
         {"role": "system", "content": RULES + table}, {"role": "user", "content": mail}],
         "response_format": {"type": "json_schema", "json_schema": {"name": "changes", "schema": SCHEMA}}}
-    r = requests.post(URL, json=body, timeout=900)
-    r.raise_for_status()
-    return json.loads(r.json()["choices"][0]["message"]["content"])["changes"]
+    for _ in range(3):
+        try:
+            r = requests.post(URL, json=body, timeout=600)
+            r.raise_for_status()
+            return json.loads(r.json()["choices"][0]["message"]["content"])["changes"]
+        except (requests.RequestException, ValueError) as e:
+            print("no usable answer:", e, getattr(getattr(e, "response", None), "text", "")[:200], flush=True)
+            time.sleep(10)
+    return None
 
 
 def key(c):
@@ -38,10 +45,13 @@ def main():
     table = open("customers.csv", encoding="utf-8").read()
     customers = {r["account"]: r for r in csv.DictReader(table.splitlines())}
     total = dict.fromkeys(("asked", "proposed", "right_passed", "right_stopped", "wrong_stopped", "wrong_passed",
-                           "missing", "missing_flagged"), 0)
+                           "missing", "missing_flagged", "no_answer"), 0)
     log = []
     for n, (mail, truth) in enumerate(EMAILS, 1):
         changes = ask(mail, table)
+        if changes is None:
+            total["no_answer"] += 1
+            continue
         passed, stopped, forgotten = review(changes, mail, customers)
         truth = set(truth)
         missing = truth - {key(c) for c in changes}
